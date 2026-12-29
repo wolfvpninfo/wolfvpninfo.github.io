@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آموزش V2RayNG اندروید قدم‌به‌قدم؛ نصب و وارد کردن کانفیگ</title>
+<meta name="description" content="آموزش کامل و قدم‌به‌قدم V2RayNG برای اندروید: نصب امن، وارد کردن کانفیگ با لینک و QR کد، اتصال، عوض کردن سرور و تنظیمات مهم برای اینترنت ایران.">
+<link rel="canonical" href="https://wolfvpninfo.github.io/v2rayng-guide.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="Wolf VPN | ولف وی‌پی‌ان">
+<meta property="og:title" content="آموزش V2RayNG اندروید قدم‌به‌قدم؛ نصب و وارد کردن کانفیگ">
+<meta property="og:description" content="آموزش کامل و قدم‌به‌قدم V2RayNG برای اندروید: نصب امن، وارد کردن کانفیگ با لینک و QR کد، اتصال، عوض کردن سرور و تنظیمات مهم برای اینترنت ایران.">
+<meta property="og:url" content="https://wolfvpninfo.github.io/v2rayng-guide.html">
+<meta property="og:image" content="https://wolfvpninfo.github.io/assets/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07030f">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "آموزش V2RayNG اندروید قدم‌به‌قدم؛ نصب و وارد کردن کانفیگ",
+ "description": "آموزش کامل و قدم‌به‌قدم V2RayNG برای اندروید: نصب امن، وارد کردن کانفیگ با لینک و QR کد، اتصال، عوض کردن سرور و تنظیمات مهم برای اینترنت ایران.",
+ "inLanguage": "fa-IR",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "author": {
+  "@type": "Organization",
+  "name": "Wolf VPN"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Wolf VPN",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://wolfvpninfo.github.io/assets/logo.webp"
+  }
+ },
+ "mainEntityOfPage": "https://wolfvpninfo.github.io/v2rayng-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "V2RayNG رایگانه؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "بله، خود اپلیکیشن V2RayNG رایگان و متن‌بازه. چیزی که می‌خری کانفیگ یا اشتراکه که داخل اپ واردش می‌کنی."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "چرا بعضی اپ‌های داخلی با فیلترشکن کار نمی‌کنن؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "اپ‌های بانکی و داخلی معمولاً آی‌پی خارجی رو قبول نمی‌کنن. توی تنظیمات V2RayNG می‌تونی مشخص کنی کدوم اپ‌ها از فیلترشکن رد بشن و کدوم‌ها مستقیم وصل بشن (split tunneling)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "چطور سرور رو عوض کنم؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "توی لیست کانفیگ‌ها روی سرور دیگه‌ای بزن تا انتخاب بشه، بعد اتصال رو قطع و دوباره وصل کن. اگه اشتراک چند سرور داره، همه‌شون توی همون لیست دیده می‌شن."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوا</a>
+<header class="site-header">
+<div class="wrap header-in">
+<a class="brand" href="index.html"><img src="assets/logo.webp" alt="لوگوی ولف وی‌پی‌ان" width="44" height="44"><span>Wolf VPN <small>ولف وی‌پی‌ان</small></span></a>
+<nav class="main-nav" aria-label="ناوبری اصلی">
+<a href="index.html">خانه</a>
+<a href="best-vpn-iran.html">بهترین فیلترشکن</a>
+<a href="v2ray-not-connecting.html">رفع مشکل اتصال</a>
+<a href="v2rayng-guide.html" aria-current="page">آموزش V2RayNG</a>
+<a href="streisand-guide.html">آموزش Streisand</a>
+<a href="free-trial.html">تست رایگان</a>
+<a href="faq.html">سؤالات متداول</a>
+</nav>
+<a class="btn btn-small" href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">تست رایگان</a>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>آموزش V2RayNG اندروید قدم‌به‌قدم</h1>
+<p>V2RayNG محبوب‌ترین اپلیکیشن اجرای کانفیگ V2Ray روی اندرویده؛ رایگان، متن‌باز و بدون تبلیغات. توی این آموزش از نصب تا اتصال و تنظیمات مهم رو قدم‌به‌قدم می‌گیم تا در کمتر از پنج دقیقه وصل بشی. این آموزش برای هر کانفیگ V2Ray کار می‌کنه، از جمله کانفیگ‌های ولف وی‌پی‌ان که می‌تونی اول با <a href="free-trial.html">تست رایگان</a> امتحانشون کنی.</p>
+<h2>قدم ۱: نصب امن V2RayNG</h2>
+<p>اپ رو فقط از منابع معتبر نصب کن: گوگل‌پلی یا صفحه رسمی پروژه در گیت‌هاب. از سایت‌های دانلود متفرقه و فایل‌های APK ناشناس دوری کن؛ نسخه‌های دست‌کاری‌شده می‌تونن بدافزار داشته باشن و ترافیکت رو بدزدن. بعد از نصب، اپ رو باز کن؛ صفحه اصلی یه لیست خالی نشون می‌ده که قراره کانفیگت اونجا بیاد.</p>
+<h2>قدم ۲: گرفتن کانفیگ</h2>
+<p>کانفیگ معمولاً به شکل یه لینک طولانی (شروع‌شده با vless:// یا vmess://) یا QR کد بهت داده می‌شه. توی ولف وی‌پی‌ان، تست رایگان و کانفیگ خریداری‌شده از داخل <a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات تلگرام</a> تحویل داده می‌شه. لینک رو کامل کپی کن؛ حتی یه کاراکتر جاافتاده یعنی کانفیگ کار نمی‌کنه.</p>
+<h2>قدم ۳: وارد کردن کانفیگ در اپ</h2>
+<p>سه روش داری و هر سه ساده‌ان:</p>
+<ul>
+<li><strong>از کلیپ‌بورد:</strong> لینک کانفیگ رو کپی کن، توی V2RayNG روی دکمه + بالای صفحه بزن و گزینه «Import config from clipboard» رو انتخاب کن. کانفیگ خودکار به لیست اضافه می‌شه.</li>
+<li><strong>با QR کد:</strong> روی + بزن و «Scan QR code» رو انتخاب کن و دوربین رو روی QR کد بگیر. این روش خطای کپی نداره.</li>
+<li><strong>لینک اشتراک (Subscription):</strong> اگه لینک اشتراک داری، از منوی اپ وارد بخش Subscription group settings شو، لینک رو اضافه کن و آپدیت بگیر تا همه سرورها یکجا بیان و با رفرش، همیشه به‌روز بمونن.</li>
+</ul>
+<h2>قدم ۴: اتصال</h2>
+<p>روی کانفیگ موردنظرت بزن تا انتخاب بشه (نوار رنگی کنارش میاد)، بعد دکمه بزرگ اتصال پایین صفحه رو بزن. اندروید ازت اجازه ساخت اتصال VPN می‌خواد؛ تأیید کن. وقتی دکمه سبز شد و آیکن کلید بالای صفحه اومد، وصلی. برای اطمینان، یه سایت فیلترشده رو باز کن یا آی‌پی‌ت رو چک کن.</p>
+<h2>قدم ۵: تست سرعت و انتخاب بهترین سرور</h2>
+<p>اگه چند سرور داری، از منوی سه‌نقطه گزینه تست پینگ (Test all configurations / Real delay) رو بزن تا پینگ هر سرور مشخص بشه. سروری که پینگ کمتر و پایدارتری داره معمولاً انتخاب بهتریه، ولی سرعت دانلود رو هم با یه ویدیوی یوتیوب عملاً بسنج. یادت باشه بهترین سرور ممکنه بین وای‌فای و دیتای موبایل فرق کنه.</p>
+<h2>تنظیمات مهمی که باید بدونی</h2>
+<h3>عبور انتخابی اپ‌ها (Split Tunneling)</h3>
+<p>توی تنظیمات اپ بخشی هست که مشخص می‌کنی کدوم اپلیکیشن‌ها از فیلترشکن رد بشن. اپ‌های بانکی و داخلی رو مستقیم بذار تا بدون مشکل کار کنن و فقط اپ‌هایی مثل اینستاگرام و تلگرام رو از فیلترشکن رد کن. این کار هم سرعت رو بهتر می‌کنه، هم حجم کمتری مصرف می‌شه.</p>
+<h3>حذف محدودیت باتری</h3>
+<p>بعضی گوشی‌ها (به‌خصوص شیائومی و هواوی) برای صرفه‌جویی باتری، اپ فیلترشکن رو در پس‌زمینه می‌بندن و اتصال قطع می‌شه. توی تنظیمات باتری گوشی، V2RayNG رو روی «بدون محدودیت» بذار و اجازه اجرای خودکار بهش بده.</p>
+<h3>به‌روزرسانی اپ</h3>
+<p>روش‌های فیلترینگ عوض می‌شن و V2RayNG هم مدام آپدیت می‌شه. نسخه قدیمی یعنی قطعی و وصل نشدن. هر چند وقت یک بار اپ رو از منبع رسمی به‌روز کن.</p>
+<h2>مشکلات رایج و راه‌حل سریع</h2>
+<ul>
+<li><strong>وصل نمی‌شه:</strong> سرور رو عوض کن، ساعت گوشی رو روی خودکار بذار و اینترنت رو بدون فیلترشکن تست کن. چک‌لیست کامل توی <a href="v2ray-not-connecting.html">رفع مشکل وصل نشدن V2Ray</a> هست.</li>
+<li><strong>وصل می‌شه ولی کند است:</strong> سرور دیگه‌ای رو امتحان کن، به‌خصوص شب‌ها که ساعت شلوغه.</li>
+<li><strong>خودبه‌خود قطع می‌شه:</strong> محدودیت باتری رو بردار و اپ رو آپدیت کن.</li>
+<li><strong>فقط بعضی سایت‌ها باز نمی‌شن:</strong> احتمالاً اون سایت آی‌پی سرور رو محدود کرده؛ لوکیشن رو عوض کن.</li>
+</ul>
+<p>آیفون داری؟ <a href="streisand-guide.html">آموزش Streisand</a> رو ببین. برای انتخاب سرویس مناسب هم <a href="best-vpn-iran.html">راهنمای انتخاب فیلترشکن</a> کمکت می‌کنه.</p>
+<section class="faq" aria-label="سؤالات متداول"><h2>سؤالات متداول</h2>
+<details><summary>V2RayNG رایگانه؟</summary><p>بله، خود اپلیکیشن V2RayNG رایگان و متن‌بازه. چیزی که می‌خری کانفیگ یا اشتراکه که داخل اپ واردش می‌کنی.</p></details>
+<details><summary>چرا بعضی اپ‌های داخلی با فیلترشکن کار نمی‌کنن؟</summary><p>اپ‌های بانکی و داخلی معمولاً آی‌پی خارجی رو قبول نمی‌کنن. توی تنظیمات V2RayNG می‌تونی مشخص کنی کدوم اپ‌ها از فیلترشکن رد بشن و کدوم‌ها مستقیم وصل بشن (split tunneling).</p></details>
+<details><summary>چطور سرور رو عوض کنم؟</summary><p>توی لیست کانفیگ‌ها روی سرور دیگه‌ای بزن تا انتخاب بشه، بعد اتصال رو قطع و دوباره وصل کن. اگه اشتراک چند سرور داره، همه‌شون توی همون لیست دیده می‌شن.</p></details>
+</section>
+<nav class="related" aria-label="مطالب مرتبط"><h2>مطالب مرتبط</h2><ul><li><a href="streisand-guide.html">آموزش Streisand برای آیفون</a></li>
+<li><a href="v2ray-not-connecting.html">رفع مشکل وصل نشدن کانفیگ V2Ray</a></li>
+<li><a href="free-trial.html">تست رایگان قبل از خرید</a></li>
+<li><a href="faq.html">سؤالات متداول</a></li></ul></nav>
+<section class="cta-box" aria-label="دریافت تست رایگان">
+<h2>اول رایگان تست کن، بعد بخر 🐺</h2>
+<p>تست رایگان ولف وی‌پی‌ان رو از ربات تلگرام بگیر، روی اینترنت خودت امتحانش کن و اگه راضی بودی پلنت رو انتخاب کن. پلن‌ها و قیمت‌های به‌روز داخل رباته.</p>
+<a class="btn btn-primary" href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">دریافت تست رایگان در تلگرام</a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<p class="footer-brand">🐺 Wolf VPN | ولف وی‌پی‌ان</p>
+<p>کانفیگ V2Ray پرسرعت و پایدار، مخصوص اینترنت ایران. اول رایگان تست کن، بعد بخر.</p>
+</div>
+<nav aria-label="دسترسی سریع">
+<h2>دسترسی سریع</h2>
+<ul>
+<li><a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات فروش و تست رایگان</a></li>
+<li><a href="https://t.me/wolfvpn_info" rel="noopener">کانال تلگرام @wolfvpn_info</a></li>
+<li><a href="https://x.com/WolfVPN_info" rel="noopener">اکانت X ‏@WolfVPN_info</a></li>
+<li><a href="faq.html">سؤالات متداول</a></li>
+</ul>
+</nav>
+<nav aria-label="راهنماها">
+<h2>راهنماها</h2>
+<ul>
+<li><a href="best-vpn-iran.html">انتخاب بهترین فیلترشکن برای ایران</a></li>
+<li><a href="v2rayng-guide.html">آموزش V2RayNG اندروید</a></li>
+<li><a href="streisand-guide.html">آموزش Streisand آیفون</a></li>
+<li><a href="v2ray-not-connecting.html">رفع مشکل وصل نشدن V2Ray</a></li>
+</ul>
+</nav>
+</div>
+<p class="copy">© Wolf VPN — پلن‌ها و قیمت‌های به‌روز داخل <a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات تلگرام</a> قرار دارد.</p>
+</div>
+</footer>
+<a class="sticky-cta" href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">🐺 تست رایگان ولف وی‌پی‌ان</a>
+</body>
+</html>
