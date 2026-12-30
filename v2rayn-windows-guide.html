@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>آموزش v2rayN ویندوز؛ راه‌اندازی کانفیگ V2Ray روی کامپیوتر</title>
+<meta name="description" content="آموزش قدم‌به‌قدم v2rayN در ویندوز: دانلود امن، وارد کردن کانفیگ V2Ray، تفاوت System Proxy و TUN، تنظیمات مهم و رفع خطاهای رایج اتصال روی کامپیوتر.">
+<link rel="canonical" href="https://wolfvpninfo.github.io/v2rayn-windows-guide.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="Wolf VPN | ولف وی‌پی‌ان">
+<meta property="og:title" content="آموزش v2rayN ویندوز؛ راه‌اندازی کانفیگ V2Ray روی کامپیوتر">
+<meta property="og:description" content="آموزش قدم‌به‌قدم v2rayN در ویندوز: دانلود امن، وارد کردن کانفیگ V2Ray، تفاوت System Proxy و TUN، تنظیمات مهم و رفع خطاهای رایج اتصال روی کامپیوتر.">
+<meta property="og:url" content="https://wolfvpninfo.github.io/v2rayn-windows-guide.html">
+<meta property="og:image" content="https://wolfvpninfo.github.io/assets/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07030f">
+<link rel="icon" href="assets/logo.webp" type="image/webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "آموزش v2rayN ویندوز؛ راه‌اندازی کانفیگ V2Ray روی کامپیوتر",
+ "description": "آموزش قدم‌به‌قدم v2rayN در ویندوز: دانلود امن، وارد کردن کانفیگ V2Ray، تفاوت System Proxy و TUN، تنظیمات مهم و رفع خطاهای رایج اتصال روی کامپیوتر.",
+ "inLanguage": "fa-IR",
+ "datePublished": "2026-12-30",
+ "dateModified": "2026-12-30",
+ "author": {
+  "@type": "Organization",
+  "name": "Wolf VPN"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Wolf VPN",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://wolfvpninfo.github.io/assets/logo.webp"
+  }
+ },
+ "mainEntityOfPage": "https://wolfvpninfo.github.io/v2rayn-windows-guide.html"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "v2rayN رایگانه؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "بله، v2rayN یه نرم‌افزار متن‌باز و رایگانه و برای کار کردن فقط به کانفیگ V2Ray نیاز داره. خود نرم‌افزار رایگانه؛ کانفیگ رو می‌تونی با تست رایگان ولف امتحان کنی."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "حالت TUN با System Proxy چه فرقی داره؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "System Proxy فقط برنامه‌هایی رو پوشش می‌ده که از پروکسی سیستم استفاده می‌کنن، مثل مرورگرها. حالت TUN یه کارت شبکه مجازی می‌سازه و تقریباً همه ترافیک کامپیوتر رو از کانفیگ رد می‌کنه؛ برای بازی و برنامه‌هایی که تنظیم پروکسی ندارن مناسب‌تره، ولی دسترسی مدیر (Administrator) می‌خواد."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "چرا v2rayN وصل می‌شه ولی سایت‌ها باز نمی‌شن؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "معمولاً یا System Proxy فعال نشده، یا سرور انتخاب‌شده اختلال داره، یا ساعت ویندوز دقیق نیست. اول سرور رو عوض کن، بعد مطمئن شو پروکسی سیستمی روی حالت Set system proxy هست و ساعت ویندوز روی تنظیم خودکاره. چک‌لیست کامل رفع مشکل اتصال توی سایت هست."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "کانفیگم رو چطور توی v2rayN به‌روز نگه دارم؟",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "اگه لینک اشتراک (Subscription) داری، از منوی Subscription گزینه Update subscription رو بزن تا لیست سرورها تازه بشه. اگه کانفیگ تکی داری و سروری دچار اختلال شد، سرور دیگه‌ای رو انتخاب کن یا از طریق ربات و کانال تلگرام پیگیری کن."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوا</a>
+<header class="site-header">
+<div class="wrap header-in">
+<a class="brand" href="index.html"><img src="assets/logo.webp" alt="لوگوی ولف وی‌پی‌ان" width="44" height="44"><span>Wolf VPN <small>ولف وی‌پی‌ان</small></span></a>
+<nav class="main-nav" aria-label="ناوبری اصلی">
+<a href="index.html">خانه</a>
+<a href="best-vpn-iran.html">بهترین فیلترشکن</a>
+<a href="v2ray-not-connecting.html">رفع مشکل اتصال</a>
+<a href="v2rayng-guide.html">آموزش V2RayNG</a>
+<a href="streisand-guide.html">آموزش Streisand</a>
+<a href="free-trial.html">تست رایگان</a>
+<a href="faq.html">سؤالات متداول</a>
+</nav>
+<a class="btn btn-small" href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">تست رایگان</a>
+</div>
+</header>
+<main id="main" class="wrap">
+<article>
+<h1>آموزش v2rayN ویندوز؛ کانفیگ V2Ray روی کامپیوتر</h1>
+<p>اگه روی کامپیوتر کار می‌کنی، درس می‌خونی یا بازی می‌کنی، فیلترشکن گوشی به‌تنهایی کارت رو راه نمی‌اندازه؛ روی ویندوز هم به یه اتصال پایدار نیاز داری. شناخته‌شده‌ترین نرم‌افزار اجرای کانفیگ V2Ray روی ویندوز <strong>v2rayN</strong> هست: رایگان، متن‌باز و سبک. توی این راهنما قدم‌به‌قدم یاد می‌گیری از کجا امن دانلودش کنی، کانفیگ رو چطور واردش کنی، بین حالت System Proxy و TUN کدوم رو انتخاب کنی و اگه وصل نشد دقیقاً کجاها رو چک کنی. کل راه‌اندازی چند دقیقه بیشتر طول نمی‌کشه.</p>
+<h2>v2rayN چیه و چرا روی ویندوز؟</h2>
+<p>v2rayN خودش فیلترشکن نیست؛ یه «کلاینت» یا اجراکننده‌ست. یعنی کانفیگ V2Ray (همون لینکی که از فروشنده می‌گیری) رو داخلش وارد می‌کنی و اون اتصال رو برقرار می‌کنه. مزیتش نسبت به اپ‌های آماده فیلترشکن اینه که به یه سرویس خاص قفل نیستی، تنظیمات کامل دست خودته و می‌تونی انتخاب کنی کدوم ترافیک از کانفیگ رد بشه و کدوم مستقیم بره. برای کار ریموت، جلسه‌های آنلاین، دسترسی به ابزارهای هوش مصنوعی و بازی، همین کنترل و پایداری روی کامپیوتر تفاوت اصلی رو می‌سازه. اگه هنوز کانفیگ نداری، اول <a href="free-trial.html">تست رایگان ولف وی‌پی‌ان</a> رو از ربات تلگرام بگیر و بعد ادامه بده.</p>
+<h2>قدم اول: دانلود امن v2rayN</h2>
+<p>مهم‌ترین نکته امنیتی همین‌جاست: v2rayN رو فقط از صفحه رسمی پروژه روی گیت‌هاب (پروژه 2dust/v2rayN) دانلود کن، نه از سایت‌های دانلود متفرقه و کانال‌های ناشناس. نسخه‌های دست‌کاری‌شده نرم‌افزارهای فیلترشکن یکی از راه‌های رایج پخش بدافزارن؛ فایلی که قراره همه ترافیکت ازش رد بشه باید از منبع اصلی بیاد. از بخش Releases آخرین نسخه ویندوز رو بگیر؛ فایل معمولاً به صورت فشرده (zip) هست. بعد از دانلود، فایل رو توی یه پوشه ثابت مثل دسکتاپ یا درایو C از حالت فشرده خارج کن و نرم‌افزار رو از همون پوشه اجرا کن؛ نیازی به نصب پیچیده نداره. اگه ویندوز موقع اجرا هشدار SmartScreen داد، چون نرم‌افزار امضای تجاری نداره این هشدار طبیعیه؛ فقط وقتی ادامه بده که فایل رو از منبع رسمی گرفته باشی.</p>
+<h2>قدم دوم: وارد کردن کانفیگ</h2>
+<ol class="steps">
+<li><strong>لینک کانفیگ رو کپی کن.</strong> لینکی که از <a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات تلگرام ولف</a> گرفتی رو کامل کپی کن؛ حتی یه حرف جاافتاده اتصال رو خراب می‌کنه.</li>
+<li><strong>توی v2rayN واردش کن.</strong> نرم‌افزار رو باز کن و کلیدهای Ctrl+V رو بزن تا کانفیگ از کلیپ‌بورد خوانده و به لیست سرورها اضافه بشه. از منوی Servers هم گزینه Import از کلیپ‌بورد هست.</li>
+<li><strong>اگه لینک اشتراک داری:</strong> از منوی Subscription، گزینه Subscription setting رو باز کن، لینک اشتراک رو اضافه کن و بعد Update subscription رو بزن تا همه سرورها یک‌جا وارد بشن. مزیت اشتراک اینه که لیست سرورها با یه کلیک تازه می‌شه.</li>
+<li><strong>سرور رو انتخاب و فعال کن.</strong> روی سرور موردنظرت راست‌کلیک کن و Set as active server رو بزن، یا روش دابل‌کلیک کن تا سرور فعال بشه.</li>
+</ol>
+<h2>قدم سوم: System Proxy یا TUN؟</h2>
+<p>اینجا جاییه که خیلی‌ها گیج می‌شن. پایین پنجره v2rayN گزینه System Proxy رو می‌بینی با چند حالت. حالت <strong>Set system proxy</strong> یعنی مرورگرها و برنامه‌هایی که از پروکسی ویندوز استفاده می‌کنن از کانفیگ رد می‌شن؛ برای وب‌گردی، یوتیوب و بیشتر کارهای روزمره کافیه و سبک‌ترین گزینه‌ست. اما بعضی برنامه‌ها و بازی‌ها پروکسی سیستم رو نادیده می‌گیرن و مستقیم وصل می‌شن؛ اونجا یا سایت باز نمی‌شه یا بازی به سرور نمی‌رسه.</p>
+<p>برای این حالت، گزینه <strong>Enable Tun</strong> رو فعال کن. TUN یه کارت شبکه مجازی می‌سازه و تقریباً همه ترافیک کامپیوتر رو از کانفیگ رد می‌کنه، درست مثل فیلترشکن گوشی. برای فعال کردنش باید v2rayN رو با دسترسی مدیر اجرا کنی (راست‌کلیک و Run as administrator). نکته مهم: TUN و System Proxy رو هم‌زمان بی‌دلیل روشن نذار و وقتی کارت تموم شد، اگه اینترنتت رفتار عجیبی داشت اول هر دو رو خاموش و روشن کن. برای بازی هم یادت باشه سرور نزدیک و پایدار از همه‌چیز مهم‌تره؛ <a href="vpn-gaming.html">راهنمای کاهش پینگ</a> رو بخون.</p>
+<h2>تست اتصال و انتخاب سرور بهتر</h2>
+<p>بعد از فعال کردن پروکسی یا TUN، مرورگر رو باز کن و یه سایت فیلترشده رو امتحان کن. اگه چند سرور داری، با راست‌کلیک روی لیست و گزینه تست سرعت/تأخیر (Test server speed یا Real delay) می‌تونی سرورها رو مقایسه کنی؛ عدد کمتر یعنی پاسخ سریع‌تر، ولی معیار نهایی تجربه واقعی خودته: یه ویدیوی یوتیوب با کیفیت بالا پخش کن و پایداری رو توی ساعت شلوغ شب هم بسنج. سروری که ظهر عالیه ممکنه شب شلوغ بشه. اگه مصرفت روی کامپیوتر بالاست، مثل دانلود و استریم زیاد، <a href="unlimited-vpn.html">پلن نامحدود</a> رو هم بررسی کن تا وسط ماه نگران حجم نباشی.</p>
+<h2>تنظیمات مهمی که ارزش دانستن دارن</h2>
+<ul>
+<li><strong>Routing (مسیریابی):</strong> می‌تونی تعیین کنی سایت‌های ایرانی مستقیم باز بشن تا بانک و سرویس‌های داخلی بدون فیلترشکن و با آی‌پی ایران کار کنن؛ این هم سرعت رو بهتر می‌کنه هم جلوی خطای «دسترسی از خارج کشور» رو می‌گیره.</li>
+<li><strong>اجرای خودکار با ویندوز:</strong> اگه هر روز لازمش داری، از تنظیمات گزینه شروع خودکار رو فعال کن تا بعد از روشن شدن کامپیوتر آماده باشه.</li>
+<li><strong>به‌روزرسانی نرم‌افزار و هسته:</strong> نسخه‌های جدید v2rayN و هسته Xray معمولاً پایداری و سازگاری بهتری با روش‌های جدید فیلترینگ دارن؛ هر چند وقت یک‌بار از منبع رسمی آپدیت کن.</li>
+<li><strong>بستن درست نرم‌افزار:</strong> قبل از خاموش کردن کامپیوتر یا عوض کردن شبکه، اگه اینترنتت قطع شد اول وضعیت پروکسی سیستم رو چک کن؛ گاهی بعد از بستن ناگهانی، پروکسی ویندوز روی حالت فعال می‌مونه و مرورگرها باز نمی‌شن. راه حلش خاموش کردن دستی پروکسی در تنظیمات شبکه ویندوزه.</li>
+</ul>
+<h2>خطاهای رایج و راه حلشان</h2>
+<h3>وصل می‌شه ولی هیچ سایتی باز نمی‌شه</h3>
+<p>اول سرور رو عوض کن؛ شاید همون سرور اختلال داره. بعد مطمئن شو System Proxy روی Set system proxy هست یا TUN فعاله. ساعت و تاریخ ویندوز رو هم روی تنظیم خودکار بذار؛ ساعت اشتباه یکی از دلایل پنهان وصل نشدن کانفیگ‌هاست. چک‌لیست کامل رو توی <a href="v2ray-not-connecting.html">رفع مشکل وصل نشدن V2Ray</a> گذاشتیم.</p>
+<h3>آنتی‌ویروس یا فایروال جلویش را می‌گیرد</h3>
+<p>بعضی آنتی‌ویروس‌ها به نرم‌افزارهای پروکسی حساسن و اتصال رو مسدود می‌کنن. اگه فایل رو از منبع رسمی گرفتی، v2rayN رو به لیست مجاز آنتی‌ویروس و فایروال ویندوز اضافه کن و دوباره تست کن.</p>
+<h3>سرعت روی کامپیوتر کمتر از گوشی است</h3>
+<p>معمولاً مشکل از وای‌فای ضعیف، فاصله از مودم یا شلوغی شبکه خونه‌ست، نه کانفیگ. برای کار مهم و بازی، کابل شبکه پایدارترین گزینه‌ست. هم‌زمان دانلودهای پس‌زمینه و آپدیت خودکار ویندوز رو هم چک کن؛ گاهی پهنای باند رو همونا می‌خورن.</p>
+<h3>بعد از آپدیت ویندوز اتصال خراب شد</h3>
+<p>گاهی آپدیت‌های ویندوز تنظیمات شبکه و پروکسی رو به حالت اول برمی‌گردونن. v2rayN رو یک‌بار ببند و دوباره با دسترسی مدیر باز کن، TUN رو خاموش و روشن کن و اگه لازم شد آخرین نسخه نرم‌افزار رو از منبع رسمی بگیر.</p>
+<h2>جمع‌بندی</h2>
+<p>راه‌اندازی کانفیگ روی ویندوز سه قدمه: دانلود v2rayN از منبع رسمی، وارد کردن کانفیگ با Ctrl+V و انتخاب بین System Proxy برای وب‌گردی یا TUN برای همه برنامه‌ها و بازی. بعدش هم با تست واقعی، بهترین سرور رو برای ساعت‌های استفاده‌ت پیدا کن. اگه هنوز کیفیت ولف رو روی اینترنت خودت نسنجیدی، از <a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات تلگرام</a> تست رایگان بگیر، روی همین کامپیوتر امتحانش کن و بعد تصمیم بگیر. آموزش گوشی هم آماده‌ست: <a href="v2rayng-guide.html">V2RayNG اندروید</a> و <a href="streisand-guide.html">Streisand آیفون</a>.</p>
+<section class="faq" aria-label="سؤالات متداول"><h2>سؤالات متداول</h2>
+<details><summary>v2rayN رایگانه؟</summary><p>بله، v2rayN یه نرم‌افزار متن‌باز و رایگانه و برای کار کردن فقط به کانفیگ V2Ray نیاز داره. خود نرم‌افزار رایگانه؛ کانفیگ رو می‌تونی با تست رایگان ولف امتحان کنی.</p></details>
+<details><summary>حالت TUN با System Proxy چه فرقی داره؟</summary><p>System Proxy فقط برنامه‌هایی رو پوشش می‌ده که از پروکسی سیستم استفاده می‌کنن، مثل مرورگرها. حالت TUN یه کارت شبکه مجازی می‌سازه و تقریباً همه ترافیک کامپیوتر رو از کانفیگ رد می‌کنه؛ برای بازی و برنامه‌هایی که تنظیم پروکسی ندارن مناسب‌تره، ولی دسترسی مدیر (Administrator) می‌خواد.</p></details>
+<details><summary>چرا v2rayN وصل می‌شه ولی سایت‌ها باز نمی‌شن؟</summary><p>معمولاً یا System Proxy فعال نشده، یا سرور انتخاب‌شده اختلال داره، یا ساعت ویندوز دقیق نیست. اول سرور رو عوض کن، بعد مطمئن شو پروکسی سیستمی روی حالت Set system proxy هست و ساعت ویندوز روی تنظیم خودکاره. چک‌لیست کامل رفع مشکل اتصال توی سایت هست.</p></details>
+<details><summary>کانفیگم رو چطور توی v2rayN به‌روز نگه دارم؟</summary><p>اگه لینک اشتراک (Subscription) داری، از منوی Subscription گزینه Update subscription رو بزن تا لیست سرورها تازه بشه. اگه کانفیگ تکی داری و سروری دچار اختلال شد، سرور دیگه‌ای رو انتخاب کن یا از طریق ربات و کانال تلگرام پیگیری کن.</p></details>
+</section>
+<nav class="related" aria-label="مطالب مرتبط"><h2>مطالب مرتبط</h2><ul><li><a href="v2rayng-guide.html">آموزش V2RayNG اندروید</a></li>
+<li><a href="streisand-guide.html">آموزش Streisand آیفون</a></li>
+<li><a href="v2ray-not-connecting.html">رفع مشکل وصل نشدن کانفیگ V2Ray</a></li>
+<li><a href="best-vpn-iran.html">راهنمای انتخاب بهترین فیلترشکن برای ایران</a></li></ul></nav>
+<section class="cta-box" aria-label="دریافت تست رایگان">
+<h2>اول رایگان تست کن، بعد بخر 🐺</h2>
+<p>تست رایگان ولف وی‌پی‌ان رو از ربات تلگرام بگیر، روی اینترنت خودت امتحانش کن و اگه راضی بودی پلنت رو انتخاب کن. پلن‌ها و قیمت‌های به‌روز داخل رباته.</p>
+<a class="btn btn-primary" href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">دریافت تست رایگان در تلگرام</a>
+</section>
+</article>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-grid">
+<div>
+<p class="footer-brand">🐺 Wolf VPN | ولف وی‌پی‌ان</p>
+<p>کانفیگ V2Ray پرسرعت و پایدار، مخصوص اینترنت ایران. اول رایگان تست کن، بعد بخر.</p>
+</div>
+<nav aria-label="دسترسی سریع">
+<h2>دسترسی سریع</h2>
+<ul>
+<li><a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات فروش و تست رایگان</a></li>
+<li><a href="https://t.me/wolfvpn_info" rel="noopener">کانال تلگرام @wolfvpn_info</a></li>
+<li><a href="https://x.com/WolfVPN_info" rel="noopener">اکانت X ‏@WolfVPN_info</a></li>
+<li><a href="faq.html">سؤالات متداول</a></li>
+</ul>
+</nav>
+<nav aria-label="راهنماها">
+<h2>راهنماها</h2>
+<ul>
+<li><a href="best-vpn-iran.html">انتخاب بهترین فیلترشکن برای ایران</a></li>
+<li><a href="v2rayng-guide.html">آموزش V2RayNG اندروید</a></li>
+<li><a href="streisand-guide.html">آموزش Streisand آیفون</a></li>
+<li><a href="v2ray-not-connecting.html">رفع مشکل وصل نشدن V2Ray</a></li>
+</ul>
+</nav>
+</div>
+<p class="copy">© Wolf VPN — پلن‌ها و قیمت‌های به‌روز داخل <a href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">ربات تلگرام</a> قرار دارد.</p>
+</div>
+</footer>
+<a class="sticky-cta" href="https://t.me/v2ray_wolfvpn_bot" rel="noopener">🐺 تست رایگان ولف وی‌پی‌ان</a>
+</body>
+</html>
